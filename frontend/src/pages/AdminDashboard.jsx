@@ -25,7 +25,7 @@ const AdminDashboard = () => {
     setError('');
 
     try {
-      const response = await api.get('/admin/results');
+      const response = await api.get(`${import.meta.env.VITE_API_BASE_URL}/api/admin/results`);
       setResults(response.data);
     } catch (err) {
       setError(err.response?.data?.message || 'Failed to fetch results from server.');
