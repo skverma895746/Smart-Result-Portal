@@ -17,6 +17,11 @@ const AdminLogin = () => {
       // Hits POST /api/admin/login
       const response = await api.post('/admin/login', { username, password });
       
+      // Save JWT token for Mobile / Cross-Site requests (Axios Interceptor reads this)
+      if (response.data.token) {
+        localStorage.setItem('token', response.data.token);
+      }
+
       // Store user state in localStorage for UI synchronization
       localStorage.setItem('isAdminAuthenticated', 'true');
       localStorage.setItem('adminUser', JSON.stringify({ username: response.data.username }));

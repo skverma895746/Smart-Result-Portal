@@ -28,15 +28,6 @@ const calculateTotals = (subjects) => {
 const registerAdmin = async (req, res) => {
   const { username, password } = req.body;
   try {
-
-    // 1. Check Karo ki koi admin pehle se DB mein hai ya nahi (Single Admin Restriction)
-    // const adminCount = await Admin.countDocuments();
-    // if (adminCount >= 1) {
-    //   return res.status(403).json({ 
-    //     message: 'Registration closed! System allows only one single admin.' 
-    //   });
-    // }
-    
     const adminExists = await Admin.findOne({ username });
     if (adminExists) return res.status(400).json({ message: 'Admin already exist!' });
 
@@ -67,9 +58,15 @@ const loginAdmin = async (req, res) => {
       { expiresIn: '1d' }
     );
 
+    // Cookie set kar rahe hain (Desktop/Same-origin ke liye)
     res.cookie('token', token, cookieOptions);
 
-    res.json({ message: 'Login successful!', username: admin.username });
+    // 🔴 UPDATE: Token ko Response body mein bhi bhej rahe hain (Mobile/Cross-domain ke liye)
+    res.json({ 
+      message: 'Login successful!', 
+      username: admin.username,
+      token: token 
+    });
   } catch (error) {
     res.status(500).json({ message: 'Server error', error: error.message });
   }
