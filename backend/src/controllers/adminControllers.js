@@ -30,12 +30,12 @@ const registerAdmin = async (req, res) => {
   try {
 
     // 1. Check Karo ki koi admin pehle se DB mein hai ya nahi (Single Admin Restriction)
-    const adminCount = await Admin.countDocuments();
-    if (adminCount >= 1) {
-      return res.status(403).json({ 
-        message: 'Registration closed! System allows only one single admin.' 
-      });
-    }
+    // const adminCount = await Admin.countDocuments();
+    // if (adminCount >= 1) {
+    //   return res.status(403).json({ 
+    //     message: 'Registration closed! System allows only one single admin.' 
+    //   });
+    // }
     
     const adminExists = await Admin.findOne({ username });
     if (adminExists) return res.status(400).json({ message: 'Admin already exist!' });
