@@ -25,7 +25,7 @@ const AdminRegister = () => {
     setLoading(true);
 
     try {
-      await api.post('/admin/register', { username, password });
+      await api.post(`${import.meta.env.VITE_API_BASE_URL}/api/admin/register`, { username, password });
       setSuccess('Admin registered successfully. Redirecting to login...');
       setTimeout(() => navigate('/admin/login'), 900);
     } catch (err) {
