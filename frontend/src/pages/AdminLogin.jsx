@@ -15,7 +15,7 @@ const AdminLogin = () => {
 
     try {
       // Hits POST /api/admin/login
-      const response = await api.post(`${import.meta.env.VITE_API_BASE_URL}/api/admin/login`, { username, password });
+      const response = await api.post('/admin/login', { username, password });
       
       // Store user state in localStorage for UI synchronization
       localStorage.setItem('isAdminAuthenticated', 'true');
