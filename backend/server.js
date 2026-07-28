@@ -1,9 +1,10 @@
 const dotenv = require('dotenv');
-const connectDB = require('./src/config/db');
-const app = require('./src/app');
 
 // Environment variables load karo
 dotenv.config();
+
+const connectDB = require('./src/config/db');
+const app = require('./src/app');
 
 // MongoDB Database Connect karo
 connectDB();

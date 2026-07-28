@@ -3,6 +3,13 @@ const jwt = require('jsonwebtoken');
 const Admin = require('../models/Admin');
 const Result = require('../models/Result');
 
+const cookieOptions = {
+  httpOnly: true,
+  secure: process.env.NODE_ENV === 'production',
+  sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
+  maxAge: 24 * 60 * 60 * 1000
+};
+
 // Helper function to calculate totals
 const calculateTotals = (subjects) => {
   let totalMarks = 0;
@@ -60,12 +67,7 @@ const loginAdmin = async (req, res) => {
       { expiresIn: '1d' }
     );
 
-    res.cookie('token', token, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      sameSite: 'lax',
-      maxAge: 24 * 60 * 60 * 1000
-    });
+    res.cookie('token', token, cookieOptions);
 
     res.json({ message: 'Login successful!', username: admin.username });
   } catch (error) {
@@ -76,7 +78,11 @@ const loginAdmin = async (req, res) => {
 // @desc    Admin Logout
 // @route   POST /api/admin/logout
 const logoutAdmin = (req, res) => {
-  res.clearCookie('token');
+  res.clearCookie('token', {
+    httpOnly: cookieOptions.httpOnly,
+    secure: cookieOptions.secure,
+    sameSite: cookieOptions.sameSite
+  });
   res.json({ message: 'Successfully logged out!' });
 };
 
