@@ -4,9 +4,15 @@ const cookieParser = require('cookie-parser');
 
 const app = express();
 
-const configuredOrigins = (process.env.FRONTEND_URL || process.env.CORS_ORIGIN || '')
+app.set('trust proxy', 1);
+
+const normalizeOrigin = (origin) => origin.trim().replace(/\/$/, '');
+
+const configuredOrigins = [process.env.FRONTEND_URL, process.env.CORS_ORIGIN]
+  .filter(Boolean)
+  .join(',')
   .split(',')
-  .map((origin) => origin.trim())
+  .map(normalizeOrigin)
   .filter(Boolean);
 
 const allowedOrigins = [
@@ -17,24 +23,26 @@ const allowedOrigins = [
   ...configuredOrigins
 ];
 
+const corsOptions = {
+  origin: (origin, callback) => {
+    if (!origin || allowedOrigins.includes(normalizeOrigin(origin))) {
+      callback(null, true);
+      return;
+    }
+
+    console.error(`Blocked by CORS: ${origin}`);
+    callback(new Error(`Not allowed by CORS: ${origin}`));
+  },
+  credentials: true
+};
+
 // Middlewares
 app.use(express.json());
 app.use(cookieParser());
 
 // CORS Configuration (Cookies frontend se pass karne ke liye mandatory hai)
-app.use(
-  cors({
-    origin: (origin, callback) => {
-      if (!origin || allowedOrigins.includes(origin)) {
-        callback(null, true);
-        return;
-      }
-
-      callback(new Error('Not allowed by CORS'));
-    },
-    credentials: true
-  })
-);
+app.use(cors(corsOptions));
+app.options(/.*/, cors(corsOptions));
 
 // Routes Setup
 app.use('/api/admin', require('./routes/adminRoutes'));
