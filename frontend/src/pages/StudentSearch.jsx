@@ -18,7 +18,7 @@ const StudentSearch = () => {
 
     try {
       // Hits GET /api/results/search?rollNumber=...&examName=...
-      const response = await api.get('/results/search', {
+      const response = await api.get(`${import.meta.env.VITE_API_BASE_URL}/api/results/search`, {
         params: { rollNumber, examName }
       });
       setResult(response.data.data);
