@@ -1,0 +1,39 @@
+mern-result-system/
+│
+├── backend/
+│   ├── config/
+│   │   └── db.js                  # Database (MongoDB Atlas/Local) connection logic
+│   ├── controllers/
+│   │   ├── authController.js      # Register, Login, Logout logic
+│   │   └── resultController.js    # CRUD logic for Student Results
+│   ├── middleware/
+│   │   └── authMiddleware.js      # JWT verification for protected routes
+│   ├── models/
+│   │   ├── Admin.js               # Admin schema (username, password)
+│   │   └── Result.js              # Student Result schema (rollNo, name, marks, etc.)
+│   ├── routes/
+│   │   ├── adminAuthRoutes.js     # /api/admin (register, login, logout)
+│   │   └── resultRoutes.js        # /api/results & /api/admin/results
+│   ├── .env                       # PORT, MONGO_URI, JWT_SECRET
+│   ├── app.js                     # Express setup, CORS, Cookie parser, base routes
+│   └── package.json
+│
+└── frontend/                      # Vite + React App
+    ├── public/
+    ├── src/
+    │   ├── api/
+    │   │   └── axios.js           # Central Axios config (baseURL + withCredentials: true)
+    │   ├── components/
+    │   │   ├── Navbar.jsx         # Header navigation bar
+    │   │   └── ProtectedRoute.jsx # Guard component to protect admin routes
+    │   ├── pages/
+    │   │   ├── StudentSearch.jsx  # Public page to view results by Roll Number
+    │   │   ├── AdminLogin.jsx     # Admin authentication login page
+    │   │   └── AdminDashboard.jsx # Admin panel to add/edit/delete student results
+    │   ├── App.jsx                # React Router setup
+    │   ├── main.jsx               # Vite React entry point
+    │   └── index.css              # Global styles
+    ├── .env                 npm install axios react-router-dom      # Vite environment variables (if any)
+    ├── index.html
+    ├── vite.config.js
+    └── package.json
