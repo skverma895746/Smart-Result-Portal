@@ -5,13 +5,14 @@ import StudentSearch from './pages/StudentSearch';
 import AdminLogin from './pages/AdminLogin';
 import AdminRegister from './pages/AdminRegister';
 import AdminDashboard from './pages/AdminDashboard';
+import './index.css';
 
 function App() {
   return (
     <Router>
-      <div className="min-h-screen bg-slate-50 text-slate-900">
+      <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200">
         <Navbar />
-        <main className="px-4 py-5 sm:px-6 lg:px-8">
+        <main className="flex-1 px-4 py-5 sm:px-6 lg:px-8">
           <Routes>
             {/* Public Routes */}
             <Route path="/" element={<StudentSearch />} />
@@ -26,7 +27,7 @@ function App() {
         </main>
       </div>
     </Router>
-  )
+  );
 }
 
 export default App;

@@ -64,7 +64,7 @@ const AdminDashboard = () => {
       setEditingId(result._id);
       setStudentName(result.studentName);
       setRollNumber(result.rollNumber);
-      setExamName(result.examName);
+      setExamName(result.examName || 'CT-1');
       setSemester(result.semester);
       setBranch(result.branch);
       setSubjects(result.subjects?.length ? result.subjects : [emptySubject]);
@@ -129,65 +129,68 @@ const AdminDashboard = () => {
 
   return (
     <div className="mx-auto max-w-7xl">
-      <section className="mb-5 rounded-lg border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+      {/* Top Header & Analytics Section */}
+      <section className="mb-5 rounded-lg border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-6 transition-colors duration-200">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-blue-700">Admin Dashboard</p>
-            <h1 className="mt-2 text-2xl font-bold text-slate-950 sm:text-3xl">Manage Student Results</h1>
-            <p className="mt-1 text-sm text-slate-500">Create, update, search, and remove exam records.</p>
+            <p className="text-xs font-bold uppercase tracking-wider text-blue-700 dark:text-blue-400">Admin Dashboard</p>
+            <h1 className="mt-2 text-2xl font-bold text-slate-950 dark:text-white sm:text-3xl">Manage Student Results</h1>
+            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Create, update, search, and remove exam records.</p>
           </div>
 
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:min-w-[420px]">
-            <div className="rounded-lg bg-slate-50 p-3">
-              <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Records</p>
-              <p className="mt-1 text-2xl font-bold text-slate-950">{results.length}</p>
+            <div className="rounded-lg bg-slate-50 p-3 dark:bg-slate-800/60">
+              <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Records</p>
+              <p className="mt-1 text-2xl font-bold text-slate-950 dark:text-white">{results.length}</p>
             </div>
-            <div className="rounded-lg bg-emerald-50 p-3">
-              <p className="text-xs font-semibold uppercase tracking-wide text-emerald-700">Branches</p>
-              <p className="mt-1 text-2xl font-bold text-emerald-950">{new Set(results.map((item) => item.branch)).size}</p>
+            <div className="rounded-lg bg-emerald-50 p-3 dark:bg-emerald-950/40">
+              <p className="text-xs font-semibold uppercase tracking-wide text-emerald-700 dark:text-emerald-400">Branches</p>
+              <p className="mt-1 text-2xl font-bold text-emerald-950 dark:text-emerald-300">{new Set(results.map((item) => item.branch)).size}</p>
             </div>
-            <div className="col-span-2 rounded-lg bg-amber-50 p-3 sm:col-span-1">
-              <p className="text-xs font-semibold uppercase tracking-wide text-amber-700">Exams</p>
-              <p className="mt-1 text-2xl font-bold text-amber-950">{new Set(results.map((item) => item.examName)).size}</p>
+            <div className="col-span-2 rounded-lg bg-amber-50 p-3 dark:bg-amber-950/40 sm:col-span-1">
+              <p className="text-xs font-semibold uppercase tracking-wide text-amber-700 dark:text-amber-400">Exams</p>
+              <p className="mt-1 text-2xl font-bold text-amber-950 dark:text-amber-300">{new Set(results.map((item) => item.examName)).size}</p>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="rounded-lg border border-slate-200 bg-white shadow-sm">
-        <div className="flex flex-col gap-3 border-b border-slate-200 p-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex h-11 w-full items-center gap-3 rounded-lg border border-slate-300 bg-white px-3 sm:max-w-sm">
-            <FaSearch className="text-slate-400" aria-hidden="true" />
+      {/* Main Results Data Table / Search Container */}
+      <section className="rounded-lg border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900 transition-colors duration-200">
+        <div className="flex flex-col gap-3 border-b border-slate-200 p-4 dark:border-slate-800 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex h-11 w-full items-center gap-3 rounded-lg border border-slate-300 bg-white px-3 dark:border-slate-700 dark:bg-slate-800 sm:max-w-sm">
+            <FaSearch className="text-slate-400 dark:text-slate-500" aria-hidden="true" />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search roll, name, exam, branch"
-              className="w-full bg-transparent text-sm outline-none"
+              className="w-full bg-transparent text-sm text-slate-900 outline-none dark:text-white dark:placeholder-slate-500"
             />
           </div>
 
           <button
             onClick={() => openModal()}
-            className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-blue-700 px-4 text-sm font-semibold text-white transition hover:bg-blue-800"
+            className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-blue-700 px-4 text-sm font-semibold text-white transition hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-700"
           >
             <FaPlus aria-hidden="true" />
             Add Result
           </button>
         </div>
 
-        {error && <div className="m-4 rounded-lg border border-rose-200 bg-rose-50 p-3 text-sm text-rose-700">{error}</div>}
+        {error && <div className="m-4 rounded-lg border border-rose-200 bg-rose-50 p-3 text-sm text-rose-700 dark:border-rose-900/50 dark:bg-rose-950/40 dark:text-rose-300">{error}</div>}
 
         {loading ? (
-          <p className="p-8 text-center text-sm text-slate-500">Loading results...</p>
+          <p className="p-8 text-center text-sm text-slate-500 dark:text-slate-400">Loading results...</p>
         ) : filteredResults.length === 0 ? (
-          <p className="p-8 text-center text-sm text-slate-500">No results found.</p>
+          <p className="p-8 text-center text-sm text-slate-500 dark:text-slate-400">No results found.</p>
         ) : (
           <>
+            {/* Desktop Table View */}
             <div className="hidden overflow-x-auto md:block">
               <table className="w-full min-w-[820px] text-left text-sm">
                 <thead>
-                  <tr className="bg-slate-50 text-xs uppercase tracking-wide text-slate-600">
+                  <tr className="bg-slate-50 text-xs uppercase tracking-wide text-slate-600 dark:bg-slate-800/50 dark:text-slate-400">
                     <th className="px-4 py-3">Roll No</th>
                     <th className="px-4 py-3">Student Name</th>
                     <th className="px-4 py-3">Exam</th>
@@ -196,14 +199,14 @@ const AdminDashboard = () => {
                     <th className="px-4 py-3 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                   {filteredResults.map((result) => (
-                    <tr key={result._id} className="transition hover:bg-slate-50">
-                      <td className="px-4 py-3 font-bold text-slate-900">{result.rollNumber}</td>
-                      <td className="px-4 py-3 text-slate-700">{result.studentName}</td>
-                      <td className="px-4 py-3 text-slate-600">{result.examName}</td>
-                      <td className="px-4 py-3 text-slate-600">{result.branch} (Sem {result.semester})</td>
-                      <td className="px-4 py-3 font-semibold text-slate-900">{result.totalMarks} / {result.outOf}</td>
+                    <tr key={result._id} className="transition hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                      <td className="px-4 py-3 font-bold text-slate-900 dark:text-white">{result.rollNumber}</td>
+                      <td className="px-4 py-3 text-slate-700 dark:text-slate-300">{result.studentName}</td>
+                      <td className="px-4 py-3 text-slate-600 dark:text-slate-400">{result.examName}</td>
+                      <td className="px-4 py-3 text-slate-600 dark:text-slate-400">{result.branch} (Sem {result.semester})</td>
+                      <td className="px-4 py-3 font-semibold text-slate-900 dark:text-white">{result.totalMarks} / {result.outOf}</td>
                       <td className="px-4 py-3">
                         <div className="flex justify-end gap-2">
                           <button
@@ -230,24 +233,25 @@ const AdminDashboard = () => {
               </table>
             </div>
 
+            {/* Mobile Card View */}
             <div className="grid gap-3 p-4 md:hidden">
               {filteredResults.map((result) => (
-                <article key={result._id} className="rounded-lg border border-slate-200 p-4">
+                <article key={result._id} className="rounded-lg border border-slate-200 p-4 dark:border-slate-800 dark:bg-slate-800/30">
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">{result.rollNumber}</p>
-                      <h2 className="mt-1 text-base font-bold text-slate-950">{result.studentName}</h2>
+                      <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">{result.rollNumber}</p>
+                      <h2 className="mt-1 text-base font-bold text-slate-950 dark:text-white">{result.studentName}</h2>
                     </div>
-                    <p className="rounded-lg bg-blue-50 px-2.5 py-1 text-xs font-bold text-blue-700">{result.examName}</p>
+                    <p className="rounded-lg bg-blue-50 px-2.5 py-1 text-xs font-bold text-blue-700 dark:bg-blue-950/60 dark:text-blue-300">{result.examName}</p>
                   </div>
                   <div className="mt-4 grid grid-cols-2 gap-3 text-sm">
                     <div>
-                      <p className="text-xs text-slate-500">Branch / Sem</p>
-                      <p className="font-semibold text-slate-900">{result.branch} (Sem {result.semester})</p>
+                      <p className="text-xs text-slate-500 dark:text-slate-400">Branch / Sem</p>
+                      <p className="font-semibold text-slate-900 dark:text-slate-200">{result.branch} (Sem {result.semester})</p>
                     </div>
                     <div>
-                      <p className="text-xs text-slate-500">Total Marks</p>
-                      <p className="font-semibold text-slate-900">{result.totalMarks} / {result.outOf}</p>
+                      <p className="text-xs text-slate-500 dark:text-slate-400">Total Marks</p>
+                      <p className="font-semibold text-slate-900 dark:text-slate-200">{result.totalMarks} / {result.outOf}</p>
                     </div>
                   </div>
                   <div className="mt-4 flex gap-2">
@@ -273,18 +277,19 @@ const AdminDashboard = () => {
         )}
       </section>
 
+      {/* Modal for Add / Edit Result */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-3">
-          <div className="max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-lg bg-white shadow-xl">
-            <div className="sticky top-0 flex items-center justify-between border-b border-slate-200 bg-white px-5 py-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-3 backdrop-blur-xs">
+          <div className="max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-lg bg-white shadow-xl dark:bg-slate-900 dark:border dark:border-slate-800">
+            <div className="sticky top-0 z-10 flex items-center justify-between border-b border-slate-200 bg-white px-5 py-4 dark:border-slate-800 dark:bg-slate-900">
               <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-blue-700">{editingId ? 'Update Record' : 'New Record'}</p>
-                <h2 className="text-lg font-bold text-slate-950">{editingId ? 'Edit Result' : 'Add Student Result'}</h2>
+                <p className="text-xs font-bold uppercase tracking-wider text-blue-700 dark:text-blue-400">{editingId ? 'Update Record' : 'New Record'}</p>
+                <h2 className="text-lg font-bold text-slate-950 dark:text-white">{editingId ? 'Edit Result' : 'Add Student Result'}</h2>
               </div>
               <button
                 type="button"
                 onClick={() => setIsModalOpen(false)}
-                className="inline-flex size-9 items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-slate-900"
+                className="inline-flex size-9 items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
                 aria-label="Close modal"
               >
                 <FaTimes aria-hidden="true" />
@@ -295,18 +300,37 @@ const AdminDashboard = () => {
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <Field label="Student Name" value={studentName} onChange={setStudentName} />
                 <Field label="Roll Number" value={rollNumber} onChange={setRollNumber} />
-                <Field label="Exam Name" value={examName} onChange={setExamName} placeholder="e.g. CT-1" />
+                
+                {/* 🔽 CT / Exam Name Dropdown (Updated: "Semester Exam" Removed) */}
+                <div>
+                  <label className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-slate-600 dark:text-slate-400">
+                    Exam Name / CT
+                  </label>
+                  <select
+                    value={examName}
+                    onChange={(e) => setExamName(e.target.value)}
+                    required
+                    className="h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 outline-none transition focus:border-blue-600 focus:ring-2 focus:ring-blue-100 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:focus:border-blue-500 dark:focus:ring-blue-900/50"
+                  >
+                    <option value="CT-1">CT-1</option>
+                    <option value="CT-2">CT-2</option>
+                    <option value="CT-3">CT-3</option>
+                    <option value="Re-Test">Re-Test</option>
+                  </select>
+                </div>
+
                 <Field label="Branch" value={branch} onChange={setBranch} placeholder="e.g. CSE" />
                 <Field label="Semester" type="number" value={semester} onChange={setSemester} />
               </div>
 
-              <div className="border-t border-slate-200 pt-5">
+              {/* Dynamic Subjects Section */}
+              <div className="border-t border-slate-200 pt-5 dark:border-slate-800">
                 <div className="mb-3 flex items-center justify-between gap-3">
-                  <label className="text-sm font-bold text-slate-800">Subjects and Marks</label>
+                  <label className="text-sm font-bold text-slate-800 dark:text-slate-200">Subjects and Marks</label>
                   <button
                     type="button"
                     onClick={addSubjectField}
-                    className="inline-flex h-9 items-center gap-2 rounded-lg bg-slate-100 px-3 text-xs font-bold text-slate-700 transition hover:bg-slate-200"
+                    className="inline-flex h-9 items-center gap-2 rounded-lg bg-slate-100 px-3 text-xs font-bold text-slate-700 transition hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
                   >
                     <FaPlus aria-hidden="true" />
                     Subject
@@ -315,14 +339,14 @@ const AdminDashboard = () => {
 
                 <div className="space-y-3">
                   {subjects.map((subject, index) => (
-                    <div key={index} className="grid grid-cols-1 gap-2 rounded-lg border border-slate-200 p-3 sm:grid-cols-12">
+                    <div key={index} className="grid grid-cols-1 gap-2 rounded-lg border border-slate-200 p-3 dark:border-slate-800 dark:bg-slate-800/40 sm:grid-cols-12">
                       <input
                         type="text"
                         placeholder="Code"
                         value={subject.subjectCode}
                         onChange={(e) => handleSubjectChange(index, 'subjectCode', e.target.value)}
                         required
-                        className="h-10 rounded-lg border border-slate-300 px-3 text-sm outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100 sm:col-span-3"
+                        className="h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:focus:border-blue-500 sm:col-span-3"
                       />
                       <input
                         type="text"
@@ -330,7 +354,7 @@ const AdminDashboard = () => {
                         value={subject.subjectName}
                         onChange={(e) => handleSubjectChange(index, 'subjectName', e.target.value)}
                         required
-                        className="h-10 rounded-lg border border-slate-300 px-3 text-sm outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100 sm:col-span-4"
+                        className="h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:focus:border-blue-500 sm:col-span-4"
                       />
                       <input
                         type="number"
@@ -338,7 +362,7 @@ const AdminDashboard = () => {
                         value={subject.marksObtained}
                         onChange={(e) => handleSubjectChange(index, 'marksObtained', e.target.value)}
                         required
-                        className="h-10 rounded-lg border border-slate-300 px-3 text-sm outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100 sm:col-span-2"
+                        className="h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:focus:border-blue-500 sm:col-span-2"
                       />
                       <input
                         type="number"
@@ -346,13 +370,13 @@ const AdminDashboard = () => {
                         value={subject.maxMarks}
                         onChange={(e) => handleSubjectChange(index, 'maxMarks', e.target.value)}
                         required
-                        className="h-10 rounded-lg border border-slate-300 px-3 text-sm outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100 sm:col-span-2"
+                        className="h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:focus:border-blue-500 sm:col-span-2"
                       />
                       {subjects.length > 1 && (
                         <button
                           type="button"
                           onClick={() => removeSubjectField(index)}
-                          className="inline-flex h-10 items-center justify-center rounded-lg text-rose-600 transition hover:bg-rose-50 sm:col-span-1"
+                          className="inline-flex h-10 items-center justify-center rounded-lg text-rose-600 transition hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-950/50 sm:col-span-1"
                           aria-label="Remove subject"
                         >
                           <FaTimes aria-hidden="true" />
@@ -363,17 +387,18 @@ const AdminDashboard = () => {
                 </div>
               </div>
 
-              <div className="flex flex-col-reverse gap-3 border-t border-slate-200 pt-5 sm:flex-row sm:justify-end">
+              {/* Form Action Buttons */}
+              <div className="flex flex-col-reverse gap-3 border-t border-slate-200 pt-5 dark:border-slate-800 sm:flex-row sm:justify-end">
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="inline-flex h-10 items-center justify-center rounded-lg border border-slate-300 px-4 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+                  className="inline-flex h-10 items-center justify-center rounded-lg border border-slate-300 px-4 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-blue-700 px-4 text-sm font-semibold text-white transition hover:bg-blue-800"
+                  className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-blue-700 px-4 text-sm font-semibold text-white transition hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-700"
                 >
                   <FaSave aria-hidden="true" />
                   Save Result
@@ -387,16 +412,17 @@ const AdminDashboard = () => {
   );
 };
 
+// Sub-component for inputs
 const Field = ({ label, value, onChange, type = 'text', placeholder = '' }) => (
   <div>
-    <label className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-slate-600">{label}</label>
+    <label className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-slate-600 dark:text-slate-400">{label}</label>
     <input
       type={type}
       value={value}
       onChange={(e) => onChange(e.target.value)}
       required
       placeholder={placeholder}
-      className="h-11 w-full rounded-lg border border-slate-300 px-3 text-sm outline-none transition focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
+      className="h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 outline-none transition focus:border-blue-600 focus:ring-2 focus:ring-blue-100 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:placeholder-slate-500 dark:focus:border-blue-500 dark:focus:ring-blue-900/50"
     />
   </div>
 );

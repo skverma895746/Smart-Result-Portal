@@ -1,148 +1,196 @@
 import { useState } from 'react';
 import api from '../api/axios';
-import heroImage from '../assets/hero.png';
-import { FaAward, FaBookOpen, FaIdCard, FaSearch } from 'react-icons/fa';
+import { FaSearch, FaExclamationCircle, FaPrint, FaGraduationCap } from 'react-icons/fa';
 
-const StudentSearch = () => {
+export default function StudentSearch() {
   const [rollNumber, setRollNumber] = useState('');
   const [examName, setExamName] = useState('CT-1');
   const [result, setResult] = useState(null);
-  const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
 
   const handleSearch = async (e) => {
     e.preventDefault();
+    if (!rollNumber.trim()) {
+      setError('Please enter Roll Number');
+      return;
+    }
+
+    setLoading(true);
     setError('');
     setResult(null);
-    setLoading(true);
 
     try {
-      // Hits GET /api/results/search?rollNumber=...&examName=...
       const response = await api.get('/results/search', {
-        params: { rollNumber, examName }
+        params: {
+          rollNumber: rollNumber.trim(),
+          examName: examName
+        }
       });
-      setResult(response.data.data);
+
+      if (response.data && response.data.data) {
+        setResult(response.data.data);
+      } else {
+        setResult(response.data);
+      }
     } catch (err) {
-      setError(err.response?.data?.message || 'Result not found.');
+      setError(err.response?.data?.message || 'Result not found or server error');
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="mx-auto max-w-6xl">
-      <section className="grid overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm lg:grid-cols-[1.05fr_0.95fr]">
-        <div className="p-5 sm:p-8 lg:p-10">
-          <p className="mb-3 inline-flex items-center gap-2 rounded-lg bg-emerald-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-emerald-700">
-            <FaAward aria-hidden="true" />
-            Student Result
-          </p>
-          <h1 className="max-w-xl text-3xl font-bold tracking-normal text-slate-950 sm:text-4xl">Check your CT result instantly.</h1>
-          <p className="mt-3 max-w-xl text-sm leading-6 text-slate-600">
-            Enter your roll number and exam name to view subject-wise marks and total score.
-          </p>
+    <div className="mx-auto max-w-7xl py-6">
+      
+      {/* 🟢 print:hidden - ये पूरा सर्च फ़ॉर्म और बैनर प्रिंट के समय छिप जाएगा */}
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 print:hidden">
+        
+        {/* Search Form */}
+        <div className="flex flex-col justify-center rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900 lg:col-span-5">
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Student Result Portal</h1>
+          <p className="mt-1 mb-6 text-sm text-slate-500 dark:text-slate-400">Enter details to check marks.</p>
 
-        <form onSubmit={handleSearch} className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-[1fr_1fr_auto]">
-          <div>
-            <label className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-slate-600">Roll Number</label>
-            <input
-              type="text"
-              value={rollNumber}
-              onChange={(e) => setRollNumber(e.target.value)}
-              required
-              placeholder="e.g. 21001"
-              className="h-11 w-full rounded-lg border border-slate-300 px-3 text-sm outline-none transition focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
-            />
-          </div>
-          <div>
-            <label className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-slate-600">Exam Name</label>
-            <input
-              type="text"
-              value={examName}
-              onChange={(e) => setExamName(e.target.value)}
-              required
-              placeholder="e.g. CT-1"
-              className="h-11 w-full rounded-lg border border-slate-300 px-3 text-sm outline-none transition focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
-            />
-          </div>
-          <div className="flex items-end">
+          <form onSubmit={handleSearch} className="space-y-4">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div>
+                <label className="mb-1 block text-xs font-bold uppercase text-slate-600 dark:text-slate-400">Roll No</label>
+                <input
+                  type="text"
+                  value={rollNumber}
+                  onChange={(e) => setRollNumber(e.target.value)}
+                  placeholder="Enter Roll No..."
+                  className="h-11 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 text-sm outline-none focus:border-blue-600 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                  required
+                />
+              </div>
+
+              <div>
+                <label className="mb-1 block text-xs font-bold uppercase text-slate-600 dark:text-slate-400">Exam</label>
+                <select
+                  value={examName}
+                  onChange={(e) => setExamName(e.target.value)}
+                  className="h-11 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 text-sm outline-none focus:border-blue-600 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                >
+                  <option value="CT-1">CT-1</option>
+                  <option value="CT-2">CT-2</option>
+                  <option value="CT-3">CT-3</option>
+                  <option value="Re-Test">Re-Test</option>
+                </select>
+              </div>
+            </div>
+
             <button
               type="submit"
               disabled={loading}
-              className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-blue-700 px-5 text-sm font-semibold text-white transition hover:bg-blue-800 disabled:cursor-not-allowed disabled:bg-slate-400 sm:w-auto"
+              className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-blue-700 font-semibold text-white hover:bg-blue-800 disabled:opacity-50"
             >
-              <FaSearch aria-hidden="true" />
-              {loading ? 'Searching...' : 'Search Result'}
+              <FaSearch />
+              <span>{loading ? 'Searching...' : 'Search Result'}</span>
             </button>
-          </div>
-        </form>
+          </form>
+
+          {error && (
+            <div className="mt-4 flex items-center gap-2 rounded-xl bg-rose-50 p-3 text-sm text-rose-700 dark:bg-rose-950/40 dark:text-rose-300">
+              <FaExclamationCircle className="shrink-0" />
+              <span>{error}</span>
+            </div>
+          )}
         </div>
 
-        <div className="relative min-h-56 bg-slate-900 lg:min-h-full">
-          <img src={heroImage} alt="Students checking academic results" className="h-full w-full object-cover opacity-90" />
-          <div className="absolute inset-x-0 bottom-0 bg-slate-950/70 p-4 text-sm font-medium text-white sm:p-5">
-            Fast lookup for class test marks and subject performance.
+        {/* Banner Section */}
+        <div className="relative min-h-[280px] overflow-hidden rounded-2xl border border-slate-200 shadow-sm dark:border-slate-800 lg:col-span-7">
+          <img 
+            src="recb.png" 
+            alt="REC Bijnor"
+            onError={(e) => {
+              e.target.onerror = null; 
+              e.target.src = "https://images.unsplash.com/photo-1562774053-701939374585?q=80&w=1200&auto=format&fit=crop";
+            }}
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/70 to-transparent" />
+          <div className="relative flex h-full flex-col justify-end p-6 text-white">
+            <div className="mb-1 flex items-center gap-2 text-blue-400">
+              <FaGraduationCap />
+              <span className="text-xs font-bold uppercase">Rajkiya Engineering College Bijnor</span>
+            </div>
+            <h2 className="text-xl font-bold">Academic Evaluation System</h2>
+            <p className="mt-1 text-xs text-slate-300">Official internal assessment verification portal.</p>
           </div>
         </div>
-      </section>
 
-      {error && <div className="mt-6 rounded-lg border border-rose-200 bg-rose-50 p-4 text-sm text-rose-700">{error}</div>}
+      </div>
 
+      {/* Result Display Card */}
       {result && (
-        <section className="mt-6 rounded-lg border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
-          {/* Header Info */}
-          <div className="mb-5 grid grid-cols-1 gap-3 border-b border-slate-200 pb-5 text-sm sm:grid-cols-2 lg:grid-cols-4">
-            <div className="rounded-lg bg-slate-50 p-3">
-              <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Student Name</p>
-              <p className="mt-1 font-bold text-slate-900">{result.studentName}</p>
+        <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900 print:m-0 print:border-none print:p-0 print:shadow-none">
+          <div className="flex flex-col gap-4 border-b border-slate-200 pb-4 dark:border-slate-800 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 className="text-2xl font-bold text-slate-900 dark:text-white capitalize print:text-black">
+                {result.studentName}
+              </h2>
+              <p className="text-sm text-slate-500 print:text-slate-800">
+                Roll No: <span className="font-semibold text-slate-800 dark:text-slate-200 print:text-black">{result.rollNumber}</span> | 
+                Branch: <span className="font-semibold text-slate-800 dark:text-slate-200 print:text-black">{result.branch} (Sem {result.semester})</span> | 
+                Exam: <span className="font-semibold text-blue-600 dark:text-blue-400 print:text-black">{result.examName}</span>
+              </p>
             </div>
-            <div className="rounded-lg bg-slate-50 p-3">
-              <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Roll Number</p>
-              <p className="mt-1 font-bold text-slate-900">{result.rollNumber}</p>
-            </div>
-            <div className="rounded-lg bg-slate-50 p-3">
-              <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Branch / Sem</p>
-              <p className="mt-1 font-bold text-slate-900">{result.branch} (Sem {result.semester})</p>
-            </div>
-            <div className="rounded-lg bg-slate-50 p-3">
-              <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Exam</p>
-              <p className="mt-1 font-bold text-slate-900">{result.examName}</p>
-            </div>
+            
+            {/* 🟢 Print Button भी पेज प्रिंट होने के दौरान खुद छिप जाएगा */}
+            <button
+              onClick={() => window.print()}
+              className="flex h-10 items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 text-sm font-semibold text-white hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 print:hidden"
+            >
+              <FaPrint />
+              <span>Print Result</span>
+            </button>
           </div>
 
           {/* Marks Table */}
-          <div className="overflow-x-auto rounded-lg border border-slate-200">
-            <table className="w-full min-w-[560px] text-left text-sm">
+          <div className="mt-4 overflow-x-auto">
+            <table className="w-full text-left text-sm">
               <thead>
-                <tr className="bg-slate-50 text-xs uppercase tracking-wide text-slate-600">
-                  <th className="px-4 py-3">Subject Code</th>
-                  <th className="px-4 py-3">Subject Name</th>
-                  <th className="px-4 py-3 text-right">Marks Obtained</th>
-                  <th className="px-4 py-3 text-right">Max Marks</th>
+                <tr className="border-b bg-slate-50 text-xs uppercase text-slate-600 dark:bg-slate-800 dark:text-slate-400 print:bg-slate-100 print:text-black">
+                  <th className="p-3">Code</th>
+                  <th className="p-3">Subject Name</th>
+                  <th className="p-3 text-center">Marks Obtained</th>
+                  <th className="p-3 text-center">Max Marks</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
-                {result.subjects?.map((sub, i) => (
-                  <tr key={i}>
-                    <td className="px-4 py-3 font-semibold text-slate-800"><FaIdCard className="mr-2 inline text-slate-400" aria-hidden="true" />{sub.subjectCode}</td>
-                    <td className="px-4 py-3 text-slate-600"><FaBookOpen className="mr-2 inline text-slate-400" aria-hidden="true" />{sub.subjectName}</td>
-                    <td className="px-4 py-3 text-right font-bold text-slate-900">{sub.marksObtained}</td>
-                    <td className="px-4 py-3 text-right text-slate-500">{sub.maxMarks}</td>
+              <tbody className="divide-y divide-slate-100 dark:divide-slate-800 print:divide-slate-200">
+                {result.subjects && result.subjects.length > 0 ? (
+                  result.subjects.map((sub, idx) => (
+                    <tr key={idx}>
+                      <td className="p-3 font-semibold dark:text-white print:text-black">{sub.subjectCode}</td>
+                      <td className="p-3 dark:text-slate-300 print:text-black">{sub.subjectName}</td>
+                      <td className="p-3 text-center font-bold text-blue-600 print:text-black">{sub.marksObtained}</td>
+                      <td className="p-3 text-center text-slate-500 print:text-slate-700">{sub.maxMarks}</td>
+                    </tr>
+                  ))
+                ) : (
+                  <tr>
+                    <td colSpan="4" className="p-4 text-center text-slate-500">
+                      No subjects found in this result.
+                    </td>
                   </tr>
-                ))}
+                )}
               </tbody>
             </table>
           </div>
 
-          {/* Grand Total */}
-          <div className="mt-4 flex items-center justify-between rounded-lg bg-emerald-50 p-4 text-sm font-bold text-emerald-900">
-            <span>Total Score</span>
-            <span>{result.totalMarks} / {result.outOf}</span>
+          {/* Total Marks Footer */}
+          <div className="mt-6 grid grid-cols-2 gap-4 rounded-xl bg-slate-50 p-4 dark:bg-slate-800/50 print:bg-slate-100 print:text-black sm:grid-cols-2">
+            <div>
+              <p className="text-xs text-slate-500 dark:text-slate-400 print:text-slate-700">Total Marks</p>
+              <p className="text-lg font-bold text-slate-900 dark:text-white print:text-black">
+                {result.totalMarks} / {result.outOf}
+              </p>
+            </div>
           </div>
-        </section>
+
+        </div>
       )}
     </div>
   );
-};
-
-export default StudentSearch;
+}
