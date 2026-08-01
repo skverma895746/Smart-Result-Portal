@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import api from '../api/axios';
-import { FaEdit, FaPlus, FaSave, FaSearch, FaTimes, FaTrash } from 'react-icons/fa';
+import { FaEdit, FaPlus, FaSave, FaSearch, FaTimes, FaTrash, FaExclamationTriangle } from 'react-icons/fa';
 
 const emptySubject = { subjectCode: '', subjectName: '', marksObtained: '', maxMarks: 30 };
 
@@ -12,6 +12,11 @@ const AdminDashboard = () => {
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingId, setEditingId] = useState(null);
+
+  // 🔴 Delete All States
+  const [isDeleteAllModalOpen, setIsDeleteAllModalOpen] = useState(false);
+  const [deleteConfirmText, setDeleteConfirmText] = useState('');
+  const [deleteAllLoading, setDeleteAllLoading] = useState(false);
 
   const [studentName, setStudentName] = useState('');
   const [rollNumber, setRollNumber] = useState('');
@@ -127,10 +132,27 @@ const AdminDashboard = () => {
     }
   };
 
+  // 🔴 Delete All Results Handler
+  const handleDeleteAll = async () => {
+    if (deleteConfirmText !== 'DELETE') return;
+
+    setDeleteAllLoading(true);
+    try {
+      await api.delete('/admin/deleteAllResults');
+      setIsDeleteAllModalOpen(false);
+      setDeleteConfirmText('');
+      fetchResults();
+    } catch (err) {
+      alert(err.response?.data?.message || 'Failed to delete all results');
+    } finally {
+      setDeleteAllLoading(false);
+    }
+  };
+
   return (
     <div className="mx-auto max-w-7xl">
       {/* Top Header & Analytics Section */}
-      <section className="mb-5 rounded-lg border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-6 transition-colors duration-200">
+      <section className="mb-5 rounded-lg border border-slate-200 bg-white p-5 shadow-sm transition-colors duration-200 dark:border-slate-800 dark:bg-slate-900 sm:p-6">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="text-xs font-bold uppercase tracking-wider text-blue-700 dark:text-blue-400">Admin Dashboard</p>
@@ -156,7 +178,7 @@ const AdminDashboard = () => {
       </section>
 
       {/* Main Results Data Table / Search Container */}
-      <section className="rounded-lg border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900 transition-colors duration-200">
+      <section className="rounded-lg border border-slate-200 bg-white shadow-sm transition-colors duration-200 dark:border-slate-800 dark:bg-slate-900">
         <div className="flex flex-col gap-3 border-b border-slate-200 p-4 dark:border-slate-800 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex h-11 w-full items-center gap-3 rounded-lg border border-slate-300 bg-white px-3 dark:border-slate-700 dark:bg-slate-800 sm:max-w-sm">
             <FaSearch className="text-slate-400 dark:text-slate-500" aria-hidden="true" />
@@ -169,13 +191,27 @@ const AdminDashboard = () => {
             />
           </div>
 
-          <button
-            onClick={() => openModal()}
-            className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-blue-700 px-4 text-sm font-semibold text-white transition hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-700"
-          >
-            <FaPlus aria-hidden="true" />
-            Add Result
-          </button>
+          <div className="flex items-center gap-2">
+            {/* 🔴 Delete All Button (Only shows when results exist) */}
+            {results.length > 0 && (
+              <button
+                type="button"
+                onClick={() => setIsDeleteAllModalOpen(true)}
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-rose-600 px-4 text-sm font-semibold text-white transition hover:bg-rose-700 dark:bg-rose-700 dark:hover:bg-rose-800"
+              >
+                <FaTrash aria-hidden="true" />
+                Delete All
+              </button>
+            )}
+
+            <button
+              onClick={() => openModal()}
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-blue-700 px-4 text-sm font-semibold text-white transition hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-700"
+            >
+              <FaPlus aria-hidden="true" />
+              Add Result
+            </button>
+          </div>
         </div>
 
         {error && <div className="m-4 rounded-lg border border-rose-200 bg-rose-50 p-3 text-sm text-rose-700 dark:border-rose-900/50 dark:bg-rose-950/40 dark:text-rose-300">{error}</div>}
@@ -280,7 +316,7 @@ const AdminDashboard = () => {
       {/* Modal for Add / Edit Result */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-3 backdrop-blur-xs">
-          <div className="max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-lg bg-white shadow-xl dark:bg-slate-900 dark:border dark:border-slate-800">
+          <div className="max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-lg bg-white shadow-xl dark:border dark:border-slate-800 dark:bg-slate-900">
             <div className="sticky top-0 z-10 flex items-center justify-between border-b border-slate-200 bg-white px-5 py-4 dark:border-slate-800 dark:bg-slate-900">
               <div>
                 <p className="text-xs font-bold uppercase tracking-wider text-blue-700 dark:text-blue-400">{editingId ? 'Update Record' : 'New Record'}</p>
@@ -301,7 +337,6 @@ const AdminDashboard = () => {
                 <Field label="Student Name" value={studentName} onChange={setStudentName} />
                 <Field label="Roll Number" value={rollNumber} onChange={setRollNumber} />
                 
-                {/* 🔽 CT / Exam Name Dropdown (Updated: "Semester Exam" Removed) */}
                 <div>
                   <label className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-slate-600 dark:text-slate-400">
                     Exam Name / CT
@@ -405,6 +440,57 @@ const AdminDashboard = () => {
                 </button>
               </div>
             </form>
+          </div>
+        </div>
+      )}
+
+      {/* 🔴 MODAL: Confirmation for Delete All Results */}
+      {isDeleteAllModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-xs">
+          <div className="w-full max-w-md rounded-lg border border-slate-200 bg-white p-6 shadow-xl dark:border-slate-800 dark:bg-slate-900">
+            <div className="flex items-center gap-3 text-rose-600 dark:text-rose-500">
+              <FaExclamationTriangle className="text-2xl shrink-0" />
+              <h2 className="text-lg font-bold text-slate-950 dark:text-white">Delete All Results?</h2>
+            </div>
+
+            <p className="mt-3 text-sm text-slate-600 dark:text-slate-400">
+              This action will permanently wipe <strong className="text-slate-900 dark:text-white">{results.length} student records</strong> from the database. This action cannot be undone.
+            </p>
+
+            <div className="mt-4">
+              <label className="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">
+                Type <span className="font-bold text-rose-600 dark:text-rose-400">DELETE</span> to confirm:
+              </label>
+              <input
+                type="text"
+                value={deleteConfirmText}
+                onChange={(e) => setDeleteConfirmText(e.target.value)}
+                placeholder="DELETE"
+                className="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 outline-none transition focus:border-rose-600 focus:ring-2 focus:ring-rose-100 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:focus:border-rose-500 dark:focus:ring-rose-900/50"
+              />
+            </div>
+
+            <div className="mt-6 flex justify-end gap-3">
+              <button
+                type="button"
+                onClick={() => {
+                  setIsDeleteAllModalOpen(false);
+                  setDeleteConfirmText('');
+                }}
+                disabled={deleteAllLoading}
+                className="h-10 rounded-lg border border-slate-300 px-4 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={handleDeleteAll}
+                disabled={deleteConfirmText !== 'DELETE' || deleteAllLoading}
+                className="h-10 rounded-lg bg-rose-600 px-4 text-sm font-semibold text-white transition hover:bg-rose-700 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-rose-700 dark:hover:bg-rose-800"
+              >
+                {deleteAllLoading ? 'Deleting...' : 'Confirm Delete All'}
+              </button>
+            </div>
           </div>
         </div>
       )}

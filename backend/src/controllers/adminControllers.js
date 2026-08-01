@@ -186,6 +186,24 @@ const deleteResult = async (req, res) => {
     res.status(500).json({ message: 'Delete operation failed', error: error.message });
   }
 };
+// DELETE: Delete All Results
+const deleteAllResults = async (req, res) => {
+  try {
+    // Result Model ko yahan import karna mat bhoolna agar upar nahi kiya hai
+    await Result.deleteMany({}); 
+
+    res.status(200).json({
+      success: true,
+      message: 'All results deleted successfully.'
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: 'Failed to delete all results.',
+      error: error.message
+    });
+  }
+};
 
 module.exports = {
   registerAdmin,
@@ -194,5 +212,6 @@ module.exports = {
   createResult,
   getAllResults,
   updateResult,
-  deleteResult
+  deleteResult,
+  deleteAllResults
 };

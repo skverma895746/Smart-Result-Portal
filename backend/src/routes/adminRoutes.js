@@ -7,7 +7,8 @@ const {
   createResult,
   getAllResults,
   updateResult,
-  deleteResult
+  deleteResult,
+  deleteAllResults
 } = require('../controllers/adminControllers');
 const { protectAdmin } = require('../middleware/Auth');
 
@@ -21,5 +22,6 @@ router.post('/results', protectAdmin, createResult);       // Create
 router.get('/results', protectAdmin, getAllResults);       // Read All
 router.put('/results/:id', protectAdmin, updateResult);    // Update
 router.delete('/results/:id', protectAdmin, deleteResult); // Delete
+router.delete('/deleteAllResults', protectAdmin, deleteAllResults); // Delete 
 
 module.exports = router;
