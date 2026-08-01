@@ -28,6 +28,14 @@ const calculateTotals = (subjects) => {
 const registerAdmin = async (req, res) => {
   const { username, password } = req.body;
   try {
+
+    // 🔒 Restriction: चेक करें कि क्या डेटाबेस में पहले से कोई भी Admin मौजूद है
+    const adminCount = await Admin.countDocuments();
+    if (adminCount >= 1) {
+      return res.status(403).json({ 
+        message: 'Registration blocked! System already has an Admin. Only 1 Admin is allowed.' 
+      });
+    }
     const adminExists = await Admin.findOne({ username });
     if (adminExists) return res.status(400).json({ message: 'Admin already exist!' });
 
