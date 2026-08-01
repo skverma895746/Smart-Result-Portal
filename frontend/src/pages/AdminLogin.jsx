@@ -39,11 +39,6 @@ const AdminLogin = () => {
           <img 
             src="recb.png" 
             alt="Rajkiya Engineering College Bijnor"
-            onError={(e) => {
-              e.target.onerror = null; 
-              e.target.src = "https://images.unsplash.com/photo-1562774053-701939374585?q=80&w=1200&auto=format&fit=crop";
-            }}
-            className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 hover:scale-105"
           />
 
           {/* Dark Overlay for Text Readability */}
