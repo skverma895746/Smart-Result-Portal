@@ -36,19 +36,16 @@ const AdminRegister = () => {
   };
 
   return (
-    <div className="mx-auto grid min-h-[calc(100vh-120px)] max-w-6xl place-items-center">
+    <div className="mx-auto grid min-h-[calc(100vh-200px)] max-w-6xl place-items-center">
       <div className="grid w-full overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm transition-colors duration-200 dark:border-slate-800 dark:bg-slate-900 md:grid-cols-[1.05fr_1fr]">
         
         {/* 🟢 Left Branding Side (REC Bijnor Background Image) */}
         <section className="relative hidden p-8 text-white md:flex md:flex-col md:justify-between overflow-hidden min-h-[480px]">
           {/* Background Image with Fallback */}
           <img 
-            src="recb.png" 
+            src="/recb2.png" 
             alt="Rajkiya Engineering College Bijnor"
-            onError={(e) => {
-              e.target.onerror = null; 
-              e.target.src = "recb.png";
-            }}
+         
             className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 hover:scale-105"
           />
 

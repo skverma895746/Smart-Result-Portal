@@ -99,13 +99,13 @@ export default function StudentSearch() {
         </div>
 
         {/* Banner Section */}
-        <div className="relative min-h-[280px] overflow-hidden rounded-2xl border border-slate-200 shadow-sm dark:border-slate-800 lg:col-span-7">
+        <div className="relative min-h-[calc(100vh-200px)] overflow-hidden rounded-2xl border border-slate-200 shadow-sm dark:border-slate-800 lg:col-span-7">
           <img 
-            src="recb.png" 
+            src="/recb.png" 
             alt="REC Bijnor"
             onError={(e) => {
               e.target.onerror = null; 
-              e.target.src = "recb.png";
+              e.target.src = "/recb.png";
             }}
             className="absolute inset-0 h-full w-full object-cover"
           />
