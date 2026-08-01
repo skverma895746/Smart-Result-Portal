@@ -39,6 +39,10 @@ const AdminLogin = () => {
           <img 
             src="recb.png" 
             alt="Rajkiya Engineering College Bijnor"
+            onError={(e) => {
+              e.target.onerror = null; 
+              e.target.src = "recb.png";
+            }}
             className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 hover:scale-105"
           />
 

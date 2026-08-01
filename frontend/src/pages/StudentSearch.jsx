@@ -105,7 +105,7 @@ export default function StudentSearch() {
             alt="REC Bijnor"
             onError={(e) => {
               e.target.onerror = null; 
-              e.target.src = "https://images.unsplash.com/photo-1562774053-701939374585?q=80&w=1200&auto=format&fit=crop";
+              e.target.src = "recb.png";
             }}
             className="absolute inset-0 h-full w-full object-cover"
           />
