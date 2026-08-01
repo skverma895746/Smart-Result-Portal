@@ -39,6 +39,7 @@ const AdminLogin = () => {
           <img 
             src="recb.png" 
             alt="Rajkiya Engineering College Bijnor"
+            className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 hover:scale-105"
           />
 
           {/* Dark Overlay for Text Readability */}
