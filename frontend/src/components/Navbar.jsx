@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useNavigate } from 'react-router-dom';
 import api from '../api/axios';
 import { 
   FaColumns, 
@@ -47,35 +47,45 @@ const Navbar = () => {
     }
   };
 
+  const linkClass = ({ isActive }) =>
+    `inline-flex h-9 items-center gap-2 rounded-lg px-3 text-sm font-medium transition ${
+      isActive
+        ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-400'
+        : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-950 dark:hover:text-white'
+    }`;
+
   return (
     <nav className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur dark:border-slate-800 dark:bg-slate-900/95 transition-colors duration-200 print:hidden">
       <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
-        
+
         {/* Logo Section */}
-        <Link to="/" className="flex items-center gap-2 text-lg font-bold text-slate-950 dark:text-white transition hover:text-blue-700 dark:hover:text-blue-400">
-          <span className="grid size-9 place-items-center rounded-lg bg-blue-700 text-white">
+        <Link
+          to="/"
+          className="flex items-center gap-2 text-lg font-bold text-slate-950 dark:text-white transition hover:opacity-80"
+        >
+          <span className="grid size-9 place-items-center rounded-lg bg-gradient-to-br from-indigo-600 to-violet-600 text-white shadow-sm shadow-indigo-600/30">
             <FaGraduationCap aria-hidden="true" />
           </span>
           <span>CT-Result Portal</span>
         </Link>
-        
+
         {/* Navigation Links and Actions */}
         <div className="flex flex-wrap items-center gap-2">
-          
-          <Link to="/" className="inline-flex h-9 items-center gap-2 rounded-lg px-3 text-sm font-medium text-slate-700 dark:text-slate-300 transition hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-950 dark:hover:text-white">
+
+          <NavLink to="/" end className={linkClass}>
             <FaSearch aria-hidden="true" />
             <span>Search</span>
-          </Link>
+          </NavLink>
 
           {isAuthenticated ? (
             <>
-              <Link to="/admin/dashboard" className="inline-flex h-9 items-center gap-2 rounded-lg px-3 text-sm font-medium text-slate-700 dark:text-slate-300 transition hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-950 dark:hover:text-white">
+              <NavLink to="/admin/dashboard" className={linkClass}>
                 <FaColumns aria-hidden="true" />
                 Dashboard
-              </Link>
+              </NavLink>
               <button
                 onClick={handleLogout}
-                className="inline-flex h-9 items-center gap-2 rounded-lg bg-rose-600 px-3 text-sm font-semibold text-white transition hover:bg-rose-700"
+                className="inline-flex h-9 items-center gap-2 rounded-lg bg-rose-600 px-3 text-sm font-semibold text-white transition hover:bg-rose-700 active:scale-95"
               >
                 <FaSignOutAlt aria-hidden="true" />
                 Logout
@@ -83,15 +93,12 @@ const Navbar = () => {
             </>
           ) : (
             <>
-              <Link
-                to="/admin/register"
-                className="inline-flex h-9 items-center rounded-lg px-3 text-sm font-medium text-slate-700 dark:text-slate-300 transition hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-950 dark:hover:text-white"
-              >
+              <NavLink to="/admin/register" className={linkClass}>
                 Admin Register
-              </Link>
+              </NavLink>
               <Link
                 to="/admin/login"
-                className="inline-flex h-9 items-center gap-2 rounded-lg bg-blue-700 px-3 text-sm font-semibold text-white transition hover:bg-blue-800"
+                className="inline-flex h-9 items-center gap-2 rounded-lg bg-gradient-to-r from-indigo-600 to-violet-600 px-3 text-sm font-semibold text-white shadow-sm shadow-indigo-600/25 transition hover:shadow-indigo-600/40 hover:brightness-105 active:scale-95"
               >
                 <FaUserShield aria-hidden="true" />
                 Admin Login
@@ -104,7 +111,7 @@ const Navbar = () => {
             onClick={toggleTheme}
             type="button"
             aria-label="Toggle Theme"
-            className="inline-flex size-9 items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-amber-400 transition hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer"
+            className="inline-flex size-9 items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-amber-400 transition hover:bg-slate-100 dark:hover:bg-slate-700 active:scale-95 cursor-pointer"
           >
             {theme === 'dark' ? (
               <FaSun className="size-4" />
