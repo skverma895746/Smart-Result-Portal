@@ -13,7 +13,6 @@ const AdminDashboard = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingId, setEditingId] = useState(null);
 
-  // 🔴 Delete All States
   const [isDeleteAllModalOpen, setIsDeleteAllModalOpen] = useState(false);
   const [deleteConfirmText, setDeleteConfirmText] = useState('');
   const [deleteAllLoading, setDeleteAllLoading] = useState(false);
@@ -132,7 +131,6 @@ const AdminDashboard = () => {
     }
   };
 
-  // 🔴 Delete All Results Handler
   const handleDeleteAll = async () => {
     if (deleteConfirmText !== 'DELETE') return;
 
@@ -152,24 +150,24 @@ const AdminDashboard = () => {
   return (
     <div className="mx-auto max-w-7xl">
       {/* Top Header & Analytics Section */}
-      <section className="mb-5 rounded-lg border border-slate-200 bg-white p-5 shadow-sm transition-colors duration-200 dark:border-slate-800 dark:bg-slate-900 sm:p-6">
+      <section className="mb-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm shadow-slate-200/50 transition-colors duration-200 dark:border-slate-800 dark:bg-slate-900 dark:shadow-none sm:p-6">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-blue-700 dark:text-blue-400">Admin Dashboard</p>
+            <p className="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-400">Admin Dashboard</p>
             <h1 className="mt-2 text-2xl font-bold text-slate-950 dark:text-white sm:text-3xl">Manage Student Results</h1>
             <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Create, update, search, and remove exam records.</p>
           </div>
 
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:min-w-[420px]">
-            <div className="rounded-lg bg-slate-50 p-3 dark:bg-slate-800/60">
-              <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Records</p>
-              <p className="mt-1 text-2xl font-bold text-slate-950 dark:text-white">{results.length}</p>
+            <div className="rounded-xl bg-indigo-50 p-3 dark:bg-indigo-500/10">
+              <p className="text-xs font-semibold uppercase tracking-wide text-indigo-700 dark:text-indigo-400">Records</p>
+              <p className="mt-1 text-2xl font-bold text-indigo-950 dark:text-indigo-300">{results.length}</p>
             </div>
-            <div className="rounded-lg bg-emerald-50 p-3 dark:bg-emerald-950/40">
+            <div className="rounded-xl bg-emerald-50 p-3 dark:bg-emerald-950/40">
               <p className="text-xs font-semibold uppercase tracking-wide text-emerald-700 dark:text-emerald-400">Branches</p>
               <p className="mt-1 text-2xl font-bold text-emerald-950 dark:text-emerald-300">{new Set(results.map((item) => item.branch)).size}</p>
             </div>
-            <div className="col-span-2 rounded-lg bg-amber-50 p-3 dark:bg-amber-950/40 sm:col-span-1">
+            <div className="col-span-2 rounded-xl bg-amber-50 p-3 dark:bg-amber-950/40 sm:col-span-1">
               <p className="text-xs font-semibold uppercase tracking-wide text-amber-700 dark:text-amber-400">Exams</p>
               <p className="mt-1 text-2xl font-bold text-amber-950 dark:text-amber-300">{new Set(results.map((item) => item.examName)).size}</p>
             </div>
@@ -178,9 +176,9 @@ const AdminDashboard = () => {
       </section>
 
       {/* Main Results Data Table / Search Container */}
-      <section className="rounded-lg border border-slate-200 bg-white shadow-sm transition-colors duration-200 dark:border-slate-800 dark:bg-slate-900">
+      <section className="rounded-2xl border border-slate-200 bg-white shadow-sm shadow-slate-200/50 transition-colors duration-200 dark:border-slate-800 dark:bg-slate-900 dark:shadow-none">
         <div className="flex flex-col gap-3 border-b border-slate-200 p-4 dark:border-slate-800 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex h-11 w-full items-center gap-3 rounded-lg border border-slate-300 bg-white px-3 dark:border-slate-700 dark:bg-slate-800 sm:max-w-sm">
+          <div className="flex h-11 w-full items-center gap-3 rounded-xl border border-slate-300 bg-white px-3 transition focus-within:border-indigo-600 focus-within:ring-4 focus-within:ring-indigo-600/10 dark:border-slate-700 dark:bg-slate-800 sm:max-w-sm">
             <FaSearch className="text-slate-400 dark:text-slate-500" aria-hidden="true" />
             <input
               type="search"
@@ -192,12 +190,11 @@ const AdminDashboard = () => {
           </div>
 
           <div className="flex items-center gap-2">
-            {/* 🔴 Delete All Button (Only shows when results exist) */}
             {results.length > 0 && (
               <button
                 type="button"
                 onClick={() => setIsDeleteAllModalOpen(true)}
-                className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-rose-600 px-4 text-sm font-semibold text-white transition hover:bg-rose-700 dark:bg-rose-700 dark:hover:bg-rose-800"
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-rose-600 px-4 text-sm font-semibold text-white transition hover:bg-rose-700 active:scale-[0.98] dark:bg-rose-700 dark:hover:bg-rose-800"
               >
                 <FaTrash aria-hidden="true" />
                 Delete All
@@ -206,7 +203,7 @@ const AdminDashboard = () => {
 
             <button
               onClick={() => openModal()}
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-blue-700 px-4 text-sm font-semibold text-white transition hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-700"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-4 text-sm font-semibold text-white shadow-sm shadow-indigo-600/25 transition hover:shadow-indigo-600/40 hover:brightness-105 active:scale-[0.98]"
             >
               <FaPlus aria-hidden="true" />
               Add Result
@@ -214,7 +211,7 @@ const AdminDashboard = () => {
           </div>
         </div>
 
-        {error && <div className="m-4 rounded-lg border border-rose-200 bg-rose-50 p-3 text-sm text-rose-700 dark:border-rose-900/50 dark:bg-rose-950/40 dark:text-rose-300">{error}</div>}
+        {error && <div className="m-4 rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-700 dark:border-rose-900/50 dark:bg-rose-950/40 dark:text-rose-300">{error}</div>}
 
         {loading ? (
           <p className="p-8 text-center text-sm text-slate-500 dark:text-slate-400">Loading results...</p>
@@ -247,7 +244,7 @@ const AdminDashboard = () => {
                         <div className="flex justify-end gap-2">
                           <button
                             onClick={() => openModal(result)}
-                            className="inline-flex size-9 items-center justify-center rounded-lg bg-amber-500 text-white transition hover:bg-amber-600"
+                            className="inline-flex size-9 items-center justify-center rounded-lg bg-amber-500 text-white transition hover:bg-amber-600 active:scale-95"
                             title="Edit result"
                             aria-label="Edit result"
                           >
@@ -255,7 +252,7 @@ const AdminDashboard = () => {
                           </button>
                           <button
                             onClick={() => handleDelete(result._id)}
-                            className="inline-flex size-9 items-center justify-center rounded-lg bg-rose-600 text-white transition hover:bg-rose-700"
+                            className="inline-flex size-9 items-center justify-center rounded-lg bg-rose-600 text-white transition hover:bg-rose-700 active:scale-95"
                             title="Delete result"
                             aria-label="Delete result"
                           >
@@ -272,13 +269,13 @@ const AdminDashboard = () => {
             {/* Mobile Card View */}
             <div className="grid gap-3 p-4 md:hidden">
               {filteredResults.map((result) => (
-                <article key={result._id} className="rounded-lg border border-slate-200 p-4 dark:border-slate-800 dark:bg-slate-800/30">
+                <article key={result._id} className="rounded-xl border border-slate-200 p-4 dark:border-slate-800 dark:bg-slate-800/30">
                   <div className="flex items-start justify-between gap-3">
                     <div>
                       <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">{result.rollNumber}</p>
                       <h2 className="mt-1 text-base font-bold text-slate-950 dark:text-white">{result.studentName}</h2>
                     </div>
-                    <p className="rounded-lg bg-blue-50 px-2.5 py-1 text-xs font-bold text-blue-700 dark:bg-blue-950/60 dark:text-blue-300">{result.examName}</p>
+                    <p className="rounded-lg bg-indigo-50 px-2.5 py-1 text-xs font-bold text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-300">{result.examName}</p>
                   </div>
                   <div className="mt-4 grid grid-cols-2 gap-3 text-sm">
                     <div>
@@ -293,14 +290,14 @@ const AdminDashboard = () => {
                   <div className="mt-4 flex gap-2">
                     <button
                       onClick={() => openModal(result)}
-                      className="inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-lg bg-amber-500 text-sm font-semibold text-white transition hover:bg-amber-600"
+                      className="inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-lg bg-amber-500 text-sm font-semibold text-white transition hover:bg-amber-600 active:scale-[0.98]"
                     >
                       <FaEdit aria-hidden="true" />
                       Edit
                     </button>
                     <button
                       onClick={() => handleDelete(result._id)}
-                      className="inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-lg bg-rose-600 text-sm font-semibold text-white transition hover:bg-rose-700"
+                      className="inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-lg bg-rose-600 text-sm font-semibold text-white transition hover:bg-rose-700 active:scale-[0.98]"
                     >
                       <FaTrash aria-hidden="true" />
                       Delete
@@ -316,10 +313,10 @@ const AdminDashboard = () => {
       {/* Modal for Add / Edit Result */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-3 backdrop-blur-xs">
-          <div className="max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-lg bg-white shadow-xl dark:border dark:border-slate-800 dark:bg-slate-900">
+          <div className="max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-2xl bg-white shadow-xl dark:border dark:border-slate-800 dark:bg-slate-900">
             <div className="sticky top-0 z-10 flex items-center justify-between border-b border-slate-200 bg-white px-5 py-4 dark:border-slate-800 dark:bg-slate-900">
               <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-blue-700 dark:text-blue-400">{editingId ? 'Update Record' : 'New Record'}</p>
+                <p className="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-400">{editingId ? 'Update Record' : 'New Record'}</p>
                 <h2 className="text-lg font-bold text-slate-950 dark:text-white">{editingId ? 'Edit Result' : 'Add Student Result'}</h2>
               </div>
               <button
@@ -345,7 +342,7 @@ const AdminDashboard = () => {
                     value={examName}
                     onChange={(e) => setExamName(e.target.value)}
                     required
-                    className="h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 outline-none transition focus:border-blue-600 focus:ring-2 focus:ring-blue-100 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:focus:border-blue-500 dark:focus:ring-blue-900/50"
+                    className="h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-900 outline-none transition focus:border-indigo-600 focus:ring-4 focus:ring-indigo-600/10 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:focus:border-indigo-500"
                   >
                     <option value="CT-1">CT-1</option>
                     <option value="CT-2">CT-2</option>
@@ -365,7 +362,7 @@ const AdminDashboard = () => {
                   <button
                     type="button"
                     onClick={addSubjectField}
-                    className="inline-flex h-9 items-center gap-2 rounded-lg bg-slate-100 px-3 text-xs font-bold text-slate-700 transition hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+                    className="inline-flex h-9 items-center gap-2 rounded-lg bg-indigo-50 px-3 text-xs font-bold text-indigo-700 transition hover:bg-indigo-100 dark:bg-indigo-500/10 dark:text-indigo-300 dark:hover:bg-indigo-500/20"
                   >
                     <FaPlus aria-hidden="true" />
                     Subject
@@ -374,14 +371,14 @@ const AdminDashboard = () => {
 
                 <div className="space-y-3">
                   {subjects.map((subject, index) => (
-                    <div key={index} className="grid grid-cols-1 gap-2 rounded-lg border border-slate-200 p-3 dark:border-slate-800 dark:bg-slate-800/40 sm:grid-cols-12">
+                    <div key={index} className="grid grid-cols-1 gap-2 rounded-xl border border-slate-200 p-3 dark:border-slate-800 dark:bg-slate-800/40 sm:grid-cols-12">
                       <input
                         type="text"
                         placeholder="Code"
                         value={subject.subjectCode}
                         onChange={(e) => handleSubjectChange(index, 'subjectCode', e.target.value)}
                         required
-                        className="h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:focus:border-blue-500 sm:col-span-3"
+                        className="h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:focus:border-indigo-500 sm:col-span-3"
                       />
                       <input
                         type="text"
@@ -389,7 +386,7 @@ const AdminDashboard = () => {
                         value={subject.subjectName}
                         onChange={(e) => handleSubjectChange(index, 'subjectName', e.target.value)}
                         required
-                        className="h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:focus:border-blue-500 sm:col-span-4"
+                        className="h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:focus:border-indigo-500 sm:col-span-4"
                       />
                       <input
                         type="number"
@@ -397,7 +394,7 @@ const AdminDashboard = () => {
                         value={subject.marksObtained}
                         onChange={(e) => handleSubjectChange(index, 'marksObtained', e.target.value)}
                         required
-                        className="h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:focus:border-blue-500 sm:col-span-2"
+                        className="h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:focus:border-indigo-500 sm:col-span-2"
                       />
                       <input
                         type="number"
@@ -405,7 +402,7 @@ const AdminDashboard = () => {
                         value={subject.maxMarks}
                         onChange={(e) => handleSubjectChange(index, 'maxMarks', e.target.value)}
                         required
-                        className="h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:focus:border-blue-500 sm:col-span-2"
+                        className="h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:focus:border-indigo-500 sm:col-span-2"
                       />
                       {subjects.length > 1 && (
                         <button
@@ -427,13 +424,13 @@ const AdminDashboard = () => {
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="inline-flex h-10 items-center justify-center rounded-lg border border-slate-300 px-4 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+                  className="inline-flex h-10 items-center justify-center rounded-xl border border-slate-300 px-4 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-blue-700 px-4 text-sm font-semibold text-white transition hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-700"
+                  className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-4 text-sm font-semibold text-white shadow-sm shadow-indigo-600/25 transition hover:shadow-indigo-600/40 hover:brightness-105 active:scale-[0.98]"
                 >
                   <FaSave aria-hidden="true" />
                   Save Result
@@ -444,10 +441,10 @@ const AdminDashboard = () => {
         </div>
       )}
 
-      {/* 🔴 MODAL: Confirmation for Delete All Results */}
+      {/* MODAL: Confirmation for Delete All Results */}
       {isDeleteAllModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-md rounded-lg border border-slate-200 bg-white p-6 shadow-xl dark:border-slate-800 dark:bg-slate-900">
+          <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-xl dark:border-slate-800 dark:bg-slate-900">
             <div className="flex items-center gap-3 text-rose-600 dark:text-rose-500">
               <FaExclamationTriangle className="text-2xl shrink-0" />
               <h2 className="text-lg font-bold text-slate-950 dark:text-white">Delete All Results?</h2>
@@ -466,7 +463,7 @@ const AdminDashboard = () => {
                 value={deleteConfirmText}
                 onChange={(e) => setDeleteConfirmText(e.target.value)}
                 placeholder="DELETE"
-                className="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 outline-none transition focus:border-rose-600 focus:ring-2 focus:ring-rose-100 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:focus:border-rose-500 dark:focus:ring-rose-900/50"
+                className="h-10 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-900 outline-none transition focus:border-rose-600 focus:ring-2 focus:ring-rose-100 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:focus:border-rose-500 dark:focus:ring-rose-900/50"
               />
             </div>
 
@@ -478,7 +475,7 @@ const AdminDashboard = () => {
                   setDeleteConfirmText('');
                 }}
                 disabled={deleteAllLoading}
-                className="h-10 rounded-lg border border-slate-300 px-4 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+                className="h-10 rounded-xl border border-slate-300 px-4 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
               >
                 Cancel
               </button>
@@ -486,7 +483,7 @@ const AdminDashboard = () => {
                 type="button"
                 onClick={handleDeleteAll}
                 disabled={deleteConfirmText !== 'DELETE' || deleteAllLoading}
-                className="h-10 rounded-lg bg-rose-600 px-4 text-sm font-semibold text-white transition hover:bg-rose-700 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-rose-700 dark:hover:bg-rose-800"
+                className="h-10 rounded-xl bg-rose-600 px-4 text-sm font-semibold text-white transition hover:bg-rose-700 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-rose-700 dark:hover:bg-rose-800"
               >
                 {deleteAllLoading ? 'Deleting...' : 'Confirm Delete All'}
               </button>
@@ -508,7 +505,7 @@ const Field = ({ label, value, onChange, type = 'text', placeholder = '' }) => (
       onChange={(e) => onChange(e.target.value)}
       required
       placeholder={placeholder}
-      className="h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 outline-none transition focus:border-blue-600 focus:ring-2 focus:ring-blue-100 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:placeholder-slate-500 dark:focus:border-blue-500 dark:focus:ring-blue-900/50"
+      className="h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-900 outline-none transition focus:border-indigo-600 focus:ring-4 focus:ring-indigo-600/10 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:placeholder-slate-500 dark:focus:border-indigo-500"
     />
   </div>
 );
