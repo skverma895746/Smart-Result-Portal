@@ -32,3 +32,16 @@ html.dark {
 ::selection {
   background-color: rgb(99 102 241 / 0.35);
 }
+
+/* Pointer cursor on every clickable element (links, buttons, and JS-driven clickable divs) */
+a,
+button:not(:disabled),
+select,
+[role="button"],
+[onclick] {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}

@@ -17,8 +17,8 @@ const features = [
 
 export default function Home() {
   return (
-    <div className="mx-auto max-w-7xl">
-      <div className="relative grid gap-8 overflow-hidden rounded-3xl border border-slate-200 bg-white p-7 shadow-md shadow-slate-200/50 dark:border-white/10 dark:bg-gradient-to-br dark:from-[#0b1120] dark:via-[#0a0f1e] dark:to-[#0d0a1f] dark:shadow-none sm:p-10 lg:grid-cols-2 lg:items-center lg:p-14">
+    <div className="mx-auto flex min-h-[calc(100vh-200px)] max-w-7xl flex-col justify-center">
+      <div className="relative grid gap-8 overflow-hidden rounded-3xl border border-slate-200 bg-white p-7 shadow-md shadow-slate-200/50 dark:border-white/10 dark:bg-gradient-to-br dark:from-[#0b1120] dark:via-[#0a0f1e] dark:to-[#0d0a1f] dark:shadow-none sm:p-10 md:grid-cols-2 md:items-center lg:p-14">
 
         {/* Decorative glow accents (dark mode) */}
         <div className="glow-orb -left-24 -top-24 hidden size-72 bg-indigo-600/30 dark:block" />

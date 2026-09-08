@@ -64,13 +64,13 @@ export default function StudentSearch() {
   const dashOffset = percentage !== null ? circumference - (percentage / 100) * circumference : circumference;
 
   return (
-    <div className="mx-auto max-w-7xl py-6">
+    <div className="mx-auto flex min-h-[calc(100vh-200px)] max-w-7xl flex-col justify-center py-6">
 
       {/* Search + Banner */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 print:hidden">
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-12 print:hidden">
 
         {/* Search Form */}
-        <div className="relative flex flex-col justify-center overflow-hidden rounded-3xl border border-slate-200 bg-white p-7 shadow-md shadow-slate-200/50 dark:border-white/10 dark:bg-[#0b1120] dark:shadow-none lg:col-span-5">
+        <div className="relative flex flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white p-7 shadow-md shadow-slate-200/50 dark:border-white/10 dark:bg-[#0b1120] dark:shadow-none md:col-span-5">
 
           {/* Decorative accent */}
           <div className="glow-orb -right-16 -top-16 size-48 bg-indigo-600/10 dark:bg-indigo-500/20" />
@@ -155,7 +155,7 @@ export default function StudentSearch() {
         </div>
 
         {/* Illustration Panel */}
-        <div className="relative min-h-[280px] overflow-hidden rounded-3xl border border-slate-200 bg-gradient-to-br from-indigo-950 via-[#0b1120] to-violet-950 shadow-md dark:border-white/10 lg:col-span-7 lg:min-h-[calc(100vh-240px)]">
+        <div className="relative min-h-[280px] overflow-hidden rounded-3xl border border-slate-200 bg-gradient-to-br from-indigo-950 via-[#0b1120] to-violet-950 shadow-md dark:border-white/10 md:col-span-7">
           <div className="glow-orb left-1/4 top-1/4 size-64 bg-indigo-500/30" />
           <div className="glow-orb bottom-0 right-0 size-72 bg-violet-500/25" />
 
