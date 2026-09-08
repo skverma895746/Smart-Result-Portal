@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import api from '../api/axios';
-import { FaLock, FaUserPlus, FaUserShield } from 'react-icons/fa';
+import { FaGraduationCap, FaLock, FaShieldAlt, FaUserPlus, FaUserShield } from 'react-icons/fa';
 
 const AdminRegister = () => {
   const [username, setUsername] = useState('');
@@ -37,27 +37,26 @@ const AdminRegister = () => {
 
   return (
     <div className="mx-auto grid min-h-[calc(100vh-200px)] max-w-6xl place-items-center">
-      <div className="grid w-full overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-md shadow-slate-200/50 transition-colors duration-200 dark:border-slate-800 dark:bg-slate-900 dark:shadow-none md:grid-cols-[1.05fr_1fr]">
-        
+      <div className="grid w-full overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-md shadow-slate-200/50 transition-colors duration-200 dark:border-white/10 dark:bg-[#0b1120] dark:shadow-none md:grid-cols-[1.05fr_1fr]">
+
         {/* Left Branding Side */}
-        <section className="relative hidden p-8 text-white md:flex md:flex-col md:justify-between overflow-hidden min-h-[480px]">
-          <img 
-            src="/recb2.png" 
-            alt="Rajkiya Engineering College Bijnor"
-            className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 hover:scale-105"
-          />
+        <section className="relative hidden overflow-hidden bg-gradient-to-br from-violet-950 via-[#0b1120] to-fuchsia-950 p-8 text-white md:flex md:min-h-[520px] md:flex-col md:items-center md:justify-center md:gap-6 md:text-center">
+          <div className="glow-orb -left-16 -top-16 size-56 bg-violet-500/30" />
+          <div className="glow-orb -bottom-16 -right-10 size-64 bg-fuchsia-500/25" />
 
-          <div className="absolute inset-0 bg-gradient-to-t from-indigo-950 via-violet-950/80 to-indigo-950/50" />
-
-          <div className="relative z-10 inline-flex size-12 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-600 to-fuchsia-600 shadow-lg shadow-violet-600/30">
-            <FaUserPlus className="text-xl" aria-hidden="true" />
+          <div className="relative mx-auto grid size-24 place-items-center rounded-full border-4 border-white/10 bg-gradient-to-br from-violet-600 to-fuchsia-600 shadow-lg shadow-violet-600/30">
+            <FaGraduationCap className="text-4xl" aria-hidden="true" />
           </div>
 
-          <div className="relative z-10 mt-auto">
-            <p className="text-sm font-semibold uppercase tracking-widest text-violet-300">Create Admin</p>
-            <h1 className="mt-3 text-3xl font-bold leading-tight">Set up access for result management.</h1>
-            <p className="mt-4 max-w-sm text-sm leading-6 text-slate-200">
-              Rajkiya Engineering College Bijnor — Register an admin account, then sign in to manage student results.
+          <div className="relative">
+            <h1 className="text-xl font-extrabold leading-snug">
+              Rajkiya Engineering College
+              <br />
+              Bijnor
+            </h1>
+            <p className="mt-3 text-sm font-semibold uppercase tracking-widest text-violet-300">Create Admin</p>
+            <p className="mt-3 max-w-xs text-sm leading-6 text-slate-300">
+              Register an admin account, then sign in to manage student results.
             </p>
           </div>
         </section>
@@ -73,7 +72,8 @@ const AdminRegister = () => {
           </div>
 
           {error && (
-            <div className="mb-4 rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-700 dark:border-rose-900/50 dark:bg-rose-950/40 dark:text-rose-300">
+            <div className="mb-4 flex items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-700 dark:border-rose-900/50 dark:bg-rose-950/40 dark:text-rose-300">
+              <FaShieldAlt className="shrink-0" aria-hidden="true" />
               {error}
             </div>
           )}
@@ -86,7 +86,7 @@ const AdminRegister = () => {
           <form onSubmit={handleRegister} className="space-y-4">
             <div>
               <label className="mb-1.5 block text-sm font-semibold text-slate-700 dark:text-slate-300">Username</label>
-              <div className="flex h-11 items-center gap-3 rounded-xl border border-slate-300 bg-white px-3 transition focus-within:border-indigo-600 focus-within:ring-4 focus-within:ring-indigo-600/10 dark:border-slate-700 dark:bg-slate-800 dark:focus-within:border-indigo-500">
+              <div className="flex h-11 items-center gap-3 rounded-xl border border-slate-300 bg-white px-3 transition focus-within:border-indigo-600 focus-within:ring-4 focus-within:ring-indigo-600/10 dark:border-white/10 dark:bg-white/5 dark:focus-within:border-indigo-500">
                 <FaUserShield className="text-slate-400 dark:text-slate-500" aria-hidden="true" />
                 <input
                   type="text"
@@ -100,7 +100,7 @@ const AdminRegister = () => {
 
             <div>
               <label className="mb-1.5 block text-sm font-semibold text-slate-700 dark:text-slate-300">Password</label>
-              <div className="flex h-11 items-center gap-3 rounded-xl border border-slate-300 bg-white px-3 transition focus-within:border-indigo-600 focus-within:ring-4 focus-within:ring-indigo-600/10 dark:border-slate-700 dark:bg-slate-800 dark:focus-within:border-indigo-500">
+              <div className="flex h-11 items-center gap-3 rounded-xl border border-slate-300 bg-white px-3 transition focus-within:border-indigo-600 focus-within:ring-4 focus-within:ring-indigo-600/10 dark:border-white/10 dark:bg-white/5 dark:focus-within:border-indigo-500">
                 <FaLock className="text-slate-400 dark:text-slate-500" aria-hidden="true" />
                 <input
                   type="password"
@@ -115,7 +115,7 @@ const AdminRegister = () => {
 
             <div>
               <label className="mb-1.5 block text-sm font-semibold text-slate-700 dark:text-slate-300">Confirm Password</label>
-              <div className="flex h-11 items-center gap-3 rounded-xl border border-slate-300 bg-white px-3 transition focus-within:border-indigo-600 focus-within:ring-4 focus-within:ring-indigo-600/10 dark:border-slate-700 dark:bg-slate-800 dark:focus-within:border-indigo-500">
+              <div className="flex h-11 items-center gap-3 rounded-xl border border-slate-300 bg-white px-3 transition focus-within:border-indigo-600 focus-within:ring-4 focus-within:ring-indigo-600/10 dark:border-white/10 dark:bg-white/5 dark:focus-within:border-indigo-500">
                 <FaLock className="text-slate-400 dark:text-slate-500" aria-hidden="true" />
                 <input
                   type="password"

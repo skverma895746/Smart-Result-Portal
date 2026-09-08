@@ -1,26 +1,26 @@
 import { useState, useEffect } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import api from '../api/axios';
-import { 
-  FaColumns, 
-  FaGraduationCap, 
-  FaSearch, 
-  FaSignOutAlt, 
-  FaUserShield, 
-  FaSun, 
-  FaMoon 
+import {
+  FaColumns,
+  FaGraduationCap,
+  FaHome,
+  FaSearch,
+  FaSignOutAlt,
+  FaUserShield,
+  FaSun,
+  FaMoon
 } from 'react-icons/fa';
 
 const Navbar = () => {
   const navigate = useNavigate();
   const isAuthenticated = localStorage.getItem('isAdminAuthenticated') === 'true';
 
-  // 1. Initial State से ही localStorage चेक करें
+  // Theme defaults to "dark" to match the CT-Result Portal reference design
   const [theme, setTheme] = useState(() => {
-    return localStorage.getItem('theme') || 'light';
+    return localStorage.getItem('theme') || 'dark';
   });
 
-  // 2. DOM अपडेट्स: <html> टैग पर class टोगल करेगा
   useEffect(() => {
     const root = document.documentElement;
     if (theme === 'dark') {
@@ -50,12 +50,12 @@ const Navbar = () => {
   const linkClass = ({ isActive }) =>
     `inline-flex h-9 items-center gap-2 rounded-lg px-3 text-sm font-medium transition ${
       isActive
-        ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-400'
-        : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-950 dark:hover:text-white'
+        ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300'
+        : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 hover:text-slate-950 dark:hover:text-white'
     }`;
 
   return (
-    <nav className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur dark:border-slate-800 dark:bg-slate-900/95 transition-colors duration-200 print:hidden">
+    <nav className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur dark:border-white/10 dark:bg-[#05070f]/95 transition-colors duration-200 print:hidden">
       <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
 
         {/* Logo Section */}
@@ -66,15 +66,23 @@ const Navbar = () => {
           <span className="grid size-9 place-items-center rounded-lg bg-gradient-to-br from-indigo-600 to-violet-600 text-white shadow-sm shadow-indigo-600/30">
             <FaGraduationCap aria-hidden="true" />
           </span>
-          <span>CT-Result Portal</span>
+          <span className="flex flex-col leading-tight">
+            <span>CT-Result Portal</span>
+            <span className="text-[11px] font-medium text-slate-400 dark:text-slate-500">Rajkiya Engineering College, Bijnor</span>
+          </span>
         </Link>
 
         {/* Navigation Links and Actions */}
         <div className="flex flex-wrap items-center gap-2">
 
           <NavLink to="/" end className={linkClass}>
+            <FaHome aria-hidden="true" />
+            <span>Home</span>
+          </NavLink>
+
+          <NavLink to="/search" className={linkClass}>
             <FaSearch aria-hidden="true" />
-            <span>Search</span>
+            <span>Search Result</span>
           </NavLink>
 
           {isAuthenticated ? (
@@ -106,12 +114,12 @@ const Navbar = () => {
             </>
           )}
 
-          {/* ☀️/🌙 Toggle Button */}
+          {/* Theme Toggle Button */}
           <button
             onClick={toggleTheme}
             type="button"
             aria-label="Toggle Theme"
-            className="inline-flex size-9 items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-amber-400 transition hover:bg-slate-100 dark:hover:bg-slate-700 active:scale-95 cursor-pointer"
+            className="inline-flex size-9 items-center justify-center rounded-lg border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 text-slate-700 dark:text-amber-400 transition hover:bg-slate-100 dark:hover:bg-white/10 active:scale-95 cursor-pointer"
           >
             {theme === 'dark' ? (
               <FaSun className="size-4" />

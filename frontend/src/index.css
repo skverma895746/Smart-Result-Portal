@@ -17,6 +17,18 @@ html {
 }
 
 html.dark {
-  background-color: #020617 !important; /* Dark BG - Forced override */
+  background-color: #05070f !important; /* Deep navy BG matching portal theme */
   color: #f8fafc;
+}
+
+/* Soft glow accents used behind hero / auth cards to match the reference theme */
+.glow-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(60px);
+  pointer-events: none;
+}
+
+::selection {
+  background-color: rgb(99 102 241 / 0.35);
 }
