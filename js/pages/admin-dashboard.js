@@ -16,6 +16,7 @@ import {
   downloadSampleExcelTemplate,
   exportResultsToExcel,
   parseExcelFile,
+  parseSpreadsheetRows,
 } from '../excel-helper.js';
 import { icons } from '../icons.js';
 import {
@@ -95,6 +96,10 @@ export function renderAdminDashboardPage(root) {
     },
     excel: {
       fileName: '',
+      rawRows: [],
+      headers: [],
+      detectedMode: '',
+      mappingUsed: {},
       validRecords: [],
       rowErrors: [],
       duplicateMode: 'skip', // skip | overwrite
@@ -891,6 +896,58 @@ export function renderAdminDashboardPage(root) {
                       </div>
 
                       ${
+                        state.excel.headers.length > 0
+                          ? `
+                          <div class="rounded-xl border border-indigo-200/80 bg-indigo-50/50 p-4 dark:border-indigo-500/20 dark:bg-indigo-500/5 space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                              <div class="flex items-center gap-2">
+                                <span class="brand-gradient rounded-md px-2 py-0.5 text-[11px] font-bold text-white">Auto-Detected</span>
+                                <span class="text-xs font-bold text-slate-800 dark:text-slate-200">${escapeHtml(state.excel.detectedMode)}</span>
+                              </div>
+                              <button
+                                id="reparse-excel-btn"
+                                type="button"
+                                class="inline-flex h-8 items-center gap-1.5 rounded-lg bg-white px-3 text-xs font-bold text-indigo-700 shadow-xs transition hover:bg-indigo-50 dark:bg-white/10 dark:text-indigo-300"
+                              >
+                                Apply Mapping &amp; Defaults
+                              </button>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
+                              ${[
+                                { key: 'rollNumber', label: 'Roll No Col' },
+                                { key: 'studentName', label: 'Name Col' },
+                                { key: 'year', label: 'Year Col' },
+                                { key: 'branch', label: 'Branch Col' },
+                                { key: 'semester', label: 'Sem Col' },
+                                { key: 'examName', label: 'Exam Col' },
+                              ]
+                                .map(
+                                  ({ key, label }) => `
+                                  <div>
+                                    <label class="mb-1 block text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400">${label}</label>
+                                    <select
+                                      data-map-key="${key}"
+                                      class="h-8 w-full rounded-lg border border-slate-300 bg-white px-2 text-xs text-slate-800 dark:border-white/10 dark:bg-[#11192e] dark:text-white"
+                                    >
+                                      <option value="">(Auto / Default)</option>
+                                      ${state.excel.headers
+                                        .map(
+                                          (h) =>
+                                            `<option value="${escapeHtml(h)}" ${state.excel.mappingUsed[key] === h ? 'selected' : ''}>${escapeHtml(h)}</option>`
+                                        )
+                                        .join('')}
+                                    </select>
+                                  </div>
+                                `
+                                )
+                                .join('')}
+                            </div>
+                          </div>
+                        `
+                          : ''
+                      }
+
+                      ${
                         state.excel.rowErrors.length > 0
                           ? `
                           <div class="rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs text-amber-800 dark:border-amber-500/20 dark:bg-amber-950/30 dark:text-amber-300 space-y-1">
@@ -1636,16 +1693,23 @@ export function renderAdminDashboardPage(root) {
               branch: state.excel.defaultBranch,
               semester: state.excel.defaultSemester,
               examName: state.excel.defaultExam,
+              maxMarks: Number(cfg.defaultMaxMarks || 30),
             });
+            state.excel.rawRows = parsed.rawRows || [];
+            state.excel.headers = parsed.headers || [];
+            state.excel.detectedMode = parsed.detectedMode || '';
+            state.excel.mappingUsed = parsed.mappingUsed || {};
             state.excel.validRecords = parsed.validRecords;
             state.excel.rowErrors = parsed.rowErrors;
             if (parsed.validRecords.length === 0) {
-              state.error = 'No valid student results found in the uploaded file.';
-              showToast(state.error, 'error');
+              state.error = 'No valid student results found. Adjust Column Mapping or Fallback Defaults and click Apply.';
+              showToast(state.error, 'warning');
             } else {
-              showToast(`Parsed ${parsed.validRecords.length} valid result(s). Review and save.`, 'info');
+              showToast(`Detected "${parsed.detectedMode}" — ${parsed.validRecords.length} result(s) ready.`, 'info');
             }
           } catch (err) {
+            state.excel.rawRows = [];
+            state.excel.headers = [];
             state.excel.validRecords = [];
             state.excel.rowErrors = [];
             state.error = err.message || 'Could not parse Excel file.';
@@ -1656,12 +1720,49 @@ export function renderAdminDashboardPage(root) {
           }
         });
 
+        root.querySelectorAll('[data-map-key]').forEach((sel) => {
+          sel.addEventListener('change', () => {
+            const k = sel.getAttribute('data-map-key');
+            state.excel.mappingUsed[k] = sel.value;
+          });
+        });
+
+        document.getElementById('reparse-excel-btn')?.addEventListener('click', () => {
+          if (!state.excel.rawRows.length) return;
+          state.error = '';
+          const reparsed = parseSpreadsheetRows(
+            state.excel.rawRows,
+            {
+              year: state.excel.defaultYear,
+              branch: state.excel.defaultBranch,
+              semester: state.excel.defaultSemester,
+              examName: state.excel.defaultExam,
+              maxMarks: Number(cfg.defaultMaxMarks || 30),
+            },
+            state.excel.mappingUsed
+          );
+          state.excel.detectedMode = reparsed.detectedMode;
+          state.excel.validRecords = reparsed.validRecords;
+          state.excel.rowErrors = reparsed.rowErrors;
+          if (reparsed.validRecords.length === 0) {
+            state.error = 'Still no valid results — check column mapping or fallback defaults.';
+            showToast(state.error, 'warning');
+          } else {
+            showToast(`Re-parsed ${reparsed.validRecords.length} result(s) successfully.`, 'success');
+          }
+          render();
+        });
+
         document.getElementById('excel-duplicate-mode')?.addEventListener('change', (e) => {
           state.excel.duplicateMode = e.target.value;
         });
 
         document.getElementById('clear-excel-btn')?.addEventListener('click', () => {
           state.excel.fileName = '';
+          state.excel.rawRows = [];
+          state.excel.headers = [];
+          state.excel.detectedMode = '';
+          state.excel.mappingUsed = {};
           state.excel.validRecords = [];
           state.excel.rowErrors = [];
           state.error = '';
@@ -1680,6 +1781,10 @@ export function renderAdminDashboardPage(root) {
               mode: state.excel.duplicateMode,
             });
             state.excel.fileName = '';
+            state.excel.rawRows = [];
+            state.excel.headers = [];
+            state.excel.detectedMode = '';
+            state.excel.mappingUsed = {};
             state.excel.validRecords = [];
             state.excel.rowErrors = [];
             state.excel.importing = false;
