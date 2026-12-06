@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <link id="dynamic-favicon" rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CT-Result Portal</title>
+    <script>
+      // Apply saved theme immediately to avoid flash of unstyled content
+      (function () {
+        const theme = localStorage.getItem('theme') || 'dark';
+        if (theme === 'dark') {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+      })();
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+      };
+    </script>
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body class="bg-slate-50 text-slate-900 dark:bg-[#05070f] dark:text-slate-100 min-h-screen transition-colors duration-200">
+    <div id="app" class="flex min-h-screen flex-col bg-gradient-to-b from-slate-50 to-slate-100 text-slate-900 dark:from-[#05070f] dark:to-[#05070f] dark:text-slate-100 transition-colors duration-300">
+      <div id="navbar-root"></div>
+      <div id="config-banner-root"></div>
+      <main class="flex-1 w-full">
+        <div id="page-root" class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8"></div>
+      </main>
+      <footer id="footer-root" class="border-t border-slate-200 dark:border-white/10 py-4 print:hidden"></footer>
+    </div>
+
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>

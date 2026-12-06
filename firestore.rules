@@ -1,0 +1,29 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Only the authenticated admin (created in Firebase Console -> Authentication -> Users,
+    // with public sign-ups disabled in Authentication -> Settings) can write data.
+    // All collections ('results', 'settings') are created automatically on first write.
+    function isSignedInAdmin() {
+      return request.auth != null;
+    }
+
+    // Public read for student result search; only authenticated admin can write
+    match /results/{resultId} {
+      allow read: if true;
+      allow create, update, delete: if isSignedInAdmin();
+    }
+
+    // Public read for dynamic college logo, hero image, theme, and branding; admin can update
+    match /settings/portalConfig {
+      allow read: if true;
+      allow write: if isSignedInAdmin();
+    }
+
+    // Optional admin metadata (locked for client writes)
+    match /admins/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if false;
+    }
+  }
+}
